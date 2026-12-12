@@ -129,13 +129,7 @@ export function useJapaneseTTS() {
 }
 
 export type SpeechRecognitionErrorCode =
-  | 'not-allowed'
-  | 'audio-capture'
-  | 'network'
-  | 'no-speech'
-  | 'insecure'
-  | 'generic'
-  | null;
+  'not-allowed' | 'audio-capture' | 'network' | 'no-speech' | 'insecure' | 'generic' | null;
 
 /**
  * Japanese Speech-to-Text hook supporting both Hold-to-Speak and Tap-to-Toggle practice.

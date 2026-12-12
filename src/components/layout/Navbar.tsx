@@ -101,9 +101,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: -296 }}
               transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : { type: 'spring', stiffness: 420, damping: 38 }
+                reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 38 }
               }
               className="fixed top-0 bottom-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r-2 border-hairline bg-surface pt-[env(safe-area-inset-top)] shadow-[10px_0_32px_rgba(42,36,31,0.14)]"
             >
@@ -191,8 +189,7 @@ export function Navbar() {
                               className="mt-1.5 ml-5 space-y-1 overflow-hidden border-l-2 border-hairline pl-3"
                             >
                               {item.subItems.map((sub) => {
-                                const isSubActive =
-                                  isRouteActive && activeSetParam === sub.param;
+                                const isSubActive = isRouteActive && activeSetParam === sub.param;
                                 return (
                                   <li key={sub.param}>
                                     <Link

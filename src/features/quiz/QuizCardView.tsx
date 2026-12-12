@@ -31,7 +31,10 @@ function Front({ card, number }: { card: QuizCard; number: number }) {
         </p>
       </div>
 
-      <p lang={card.question ? 'ja-Latn' : 'th'} className="type-feature-heading mt-5 text-on-dark/95">
+      <p
+        lang={card.question ? 'ja-Latn' : 'th'}
+        className="type-feature-heading mt-5 text-on-dark/95"
+      >
         {card.question ?? UI_TEXT.sayInJapanese}
       </p>
 
@@ -246,12 +249,7 @@ export function QuizCardView({
           aria-hidden={!flipped}
           inert={!flipped}
         >
-          <Back
-            card={card}
-            ttsSupported={ttsSupported}
-            speaking={speaking}
-            onSpeak={onSpeak}
-          />
+          <Back card={card} ttsSupported={ttsSupported} speaking={speaking} onSpeak={onSpeak} />
         </div>
       </motion.div>
     </div>

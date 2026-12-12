@@ -157,7 +157,8 @@ export const INTERVIEW_CARDS: readonly InterviewCardTemplate[] = [
     answerTemplate:
       'Nihongo o renshū suru uebu saito o tsukurimashita. Kono mensetsu no tame ni junbi shimashita.',
     alternativeTemplates: ['Nihongo no uebu saito o tsukurimashita.'],
-    answerThai: 'ได้ทำเว็บไซต์สำหรับฝึกภาษาญี่ปุ่นครับ/ค่ะ เตรียมทำขึ้นมาเพื่อการสัมภาษณ์ครั้งนี้ด้วยครับ/ค่ะ',
+    answerThai:
+      'ได้ทำเว็บไซต์สำหรับฝึกภาษาญี่ปุ่นครับ/ค่ะ เตรียมทำขึ้นมาเพื่อการสัมภาษณ์ครั้งนี้ด้วยครับ/ค่ะ',
     tip: 'ประโยคเด็ดโชว์ความตั้งใจ! mensetsu = สัมภาษณ์, junbi shimashita = เตรียมตัวมา',
   },
   {
@@ -201,7 +202,8 @@ export const INTERVIEW_CARDS: readonly InterviewCardTemplate[] = [
     answerTemplate:
       'Kono kaisha de atarashii gijutsu o manabitai desu. Jibun no sukiru o ikashitai desu.',
     alternativeTemplates: ['Kono kaisha de iroiro manabitai desu.'],
-    answerThai: 'อยากเรียนรู้เทคโนโลยีใหม่ ๆ ที่บริษัทนี้ และอยากนำทักษะของตัวเองมาใช้ให้เกิดประโยชน์ครับ/ค่ะ',
+    answerThai:
+      'อยากเรียนรู้เทคโนโลยีใหม่ ๆ ที่บริษัทนี้ และอยากนำทักษะของตัวเองมาใช้ให้เกิดประโยชน์ครับ/ค่ะ',
     tip: 'sukiru o ikashitai = อยากนำทักษะมาใช้จริง เป็นวลี N4 ที่ฟังดูตั้งใจและเป็นมืออาชีพมาก',
   },
   {

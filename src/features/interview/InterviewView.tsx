@@ -74,7 +74,11 @@ function ProfilePanel({
         onClick={() => setOpen((value) => !value)}
         className="tactile-btn-outline type-caption inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-pill px-4 py-1.5 font-semibold"
       >
-        <span>{hasCustom ? 'แก้ไขข้อมูลส่วนตัวในบทพูด (ตั้งค่าแล้ว)' : 'ปรับข้อมูลส่วนตัวในบทพูด (เก็บเฉพาะในเครื่อง)'}</span>
+        <span>
+          {hasCustom
+            ? 'แก้ไขข้อมูลส่วนตัวในบทพูด (ตั้งค่าแล้ว)'
+            : 'ปรับข้อมูลส่วนตัวในบทพูด (เก็บเฉพาะในเครื่อง)'}
+        </span>
         <Icon
           name="chevron-down"
           size={16}
@@ -88,7 +92,8 @@ function ProfilePanel({
       {open && (
         <div className="tactile-card mt-3 w-full max-w-[720px] rounded-lg p-5">
           <p className="type-caption text-body-muted">
-            กรอกเป็น Romaji เพื่อให้ระบบแทนลงในแนวคำตอบและอ่านออกเสียงให้ตรงกับตัวคุณ (ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น)
+            กรอกเป็น Romaji เพื่อให้ระบบแทนลงในแนวคำตอบและอ่านออกเสียงให้ตรงกับตัวคุณ
+            (ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น)
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {fields.map((field) => (
@@ -554,7 +559,9 @@ export function InterviewView({ mode }: InterviewViewProps) {
               flipped ? 'opacity-100' : 'pointer-events-none opacity-0',
             )}
           >
-            <span className="type-caption font-medium text-body-muted">ซ้อมข้อนี้เป็นยังไงบ้าง</span>
+            <span className="type-caption font-medium text-body-muted">
+              ซ้อมข้อนี้เป็นยังไงบ้าง
+            </span>
             <Button variant="outline" onClick={() => mark(false)}>
               <Icon name="retry" size={18} />
               ฝึกซ้ำ

@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  evaluatePronunciation,
-  kanaToRomaji,
-  romajiToKana,
-} from '@/lib/japaneseSpeech';
+import { evaluatePronunciation, kanaToRomaji, romajiToKana } from '@/lib/japaneseSpeech';
 
 describe('romajiToKana', () => {
   it('converts course romaji with macrons and particles into Hiragana', () => {

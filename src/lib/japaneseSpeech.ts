@@ -185,13 +185,7 @@ function romajiWordToKana(rawWord: string): string {
     }
 
     // Double consonant (except `n`) -> small tsu
-    if (
-      ch === next &&
-      ch >= 'a' &&
-      ch <= 'z' &&
-      !VOWELS.has(ch) &&
-      ch !== 'n'
-    ) {
+    if (ch === next && ch >= 'a' && ch <= 'z' && !VOWELS.has(ch) && ch !== 'n') {
       out += 'っ';
       i += 1;
       continue;
@@ -589,10 +583,7 @@ function expandRecognizedJapanese(raw: string): string {
     /(\d{1,2})\s*時\s*(\d{1,2})\s*分/g,
     (_, h: string, m: string) => ` ${safeClockReading(Number(h), Number(m))} `,
   );
-  text = text.replace(
-    /(\d{1,2})\s*時/g,
-    (_, h: string) => ` ${safeClockReading(Number(h), 0)} `,
-  );
+  text = text.replace(/(\d{1,2})\s*時/g, (_, h: string) => ` ${safeClockReading(Number(h), 0)} `);
 
   // Dates: months and days (`5月`, `10日`)
   text = text.replace(/(\d{1,2})\s*月/g, (_, m: string) => {
@@ -734,7 +725,10 @@ export function normalizePhonetic(input: string): string {
       .replace(/ji/g, 'zi')
       .replace(/m([bpm])/g, 'n$1')
       // Speech recognition often writes topic particle `は` merged right after a noun
-      .replace(/(kore|sore|are|koko|soko|asoko|watasi|kyou|kyo|asita|kino|tanzobi|sigoto)ha/g, '$1wa')
+      .replace(
+        /(kore|sore|are|koko|soko|asoko|watasi|kyou|kyo|asita|kino|tanzobi|sigoto)ha/g,
+        '$1wa',
+      )
       // Polite copula `desu` vs `des`
       .replace(/desu$/g, 'desu')
   );
@@ -750,11 +744,7 @@ function levenshtein(a: string, b: string): number {
     const curr: number[] = [i];
     for (let j = 1; j <= b.length; j += 1) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      curr[j] = Math.min(
-        (prev[j] ?? 0) + 1,
-        (curr[j - 1] ?? 0) + 1,
-        (prev[j - 1] ?? 0) + cost,
-      );
+      curr[j] = Math.min((prev[j] ?? 0) + 1, (curr[j - 1] ?? 0) + 1, (prev[j - 1] ?? 0) + cost);
     }
     prev = curr;
   }

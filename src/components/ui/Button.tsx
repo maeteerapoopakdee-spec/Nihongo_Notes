@@ -8,7 +8,8 @@ const BASE = 'type-button inline-flex min-h-11 items-center justify-center gap-2
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'tactile-btn-primary rounded-pill px-6 py-2.5',
-  secondary: 'rounded-xs py-2 text-primary underline decoration-2 underline-offset-4 hover:text-ink',
+  secondary:
+    'rounded-xs py-2 text-primary underline decoration-2 underline-offset-4 hover:text-ink',
   outline: 'tactile-btn-outline rounded-pill px-5 py-2',
 };
 

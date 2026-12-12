@@ -94,10 +94,7 @@ export function VoicePracticeBox({
   };
 
   return (
-    <section
-      aria-label={UI_TEXT.voiceTitle}
-      className="tactile-card mt-5 rounded-lg p-5 sm:p-6"
-    >
+    <section aria-label={UI_TEXT.voiceTitle} className="tactile-card mt-5 rounded-lg p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <span

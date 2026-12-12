@@ -33,9 +33,7 @@ describe('InterviewPage', () => {
 
   it('personalizes answer scripts locally using the optional profile form', () => {
     renderInterview('/interview?set=guide');
-    fireEvent.click(
-      screen.getByRole('button', { name: /ปรับข้อมูลส่วนตัวในบทพูด/ }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: /ปรับข้อมูลส่วนตัวในบทพูด/ }));
     fireEvent.change(screen.getByPlaceholderText('เช่น Taro'), {
       target: { value: 'Kenji' },
     });

@@ -25,7 +25,14 @@ export function LogoMark({ className }: { className?: string }) {
         fill="var(--color-pale-green)"
       />
       <path d="M10 11H22M10 15H17" />
-      <circle cx="27" cy="23.5" r="3.5" fill="var(--color-coral)" stroke="var(--color-surface)" strokeWidth="1.5" />
+      <circle
+        cx="27"
+        cy="23.5"
+        r="3.5"
+        fill="var(--color-coral)"
+        stroke="var(--color-surface)"
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }
