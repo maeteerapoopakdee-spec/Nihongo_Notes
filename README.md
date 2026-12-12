@@ -1,80 +1,103 @@
-# Nihongo Notes
+# Nihongo Notes — Extended Edition (Voice Practice & Interview Prep)
 
-Vocabulary and oral-exam notes for course JN60101 Japanese for Communication 1 (chapters 1-6). A static, frontend-only site with three pages: a vocabulary page (romaji exactly as in the lecturer's slides, with Thai meanings, grouped for memorizing), an exam guide page, and a flash-card quiz in the shape of the oral exam. It works offline and updates itself.
+A static, frontend-only Japanese study & speaking practice web app built with **React 19, TypeScript, Vite, Tailwind CSS v4, and Motion**. It extends the original JN60101 study notes into an interactive speaking trainer with a redesigned **Matcha & Washi Tactile 3D** interface, Japanese audio pronunciation practice (TTS & STT), and an **N5–N4 Internship Interview** simulator.
 
-Live site (after the first deploy): https://kanawatkha.github.io/Nihongo_Notes/
+**Live site:** https://maeteerapoopakdee-spec.github.io/Nihongo_Notes/
 
-## What is in it
+> **Credit & Attribution**
+> This project is developed and extended from the original repository **[Kanawatkha/Nihongo_Notes](https://github.com/Kanawatkha/Nihongo_Notes)** created for *JN60101 Japanese for Communication 1 (Chapters 1–6)*. All original course Markdown content, content-build pipeline, number/time reading engines, and base test architecture belong to the original author. This version builds on top of that foundation with a full UX/UI redesign, browser-based Japanese speech features, and a new internship interview practice mode.
 
-| Page | Route | Source Markdown |
+---
+
+## What's New & Improved in This Version
+
+### 1. Matcha & Washi + Tactile 3D UI Redesign
+- Replaced the original monochrome theme with a warm Japanese stationery palette (Washi cream dot-grid canvas, Matcha green, Peach-Coral, and Yuzu yellow) in [`src/styles/index.css`](src/styles/index.css).
+- Added tactile 3D pressable buttons, cards, and chips (`tactile-btn-*`, `tactile-card-*`) and bundled `IBM Plex Sans Thai 600` in [`src/styles/fonts.css`](src/styles/fonts.css) for crisp Thai headings.
+- Preserved WCAG AA color contrast and reduced-motion accessibility.
+
+### 2. Collapsible Left Sidebar & Decluttered Top Bar
+- Redesigned [`src/components/layout/Navbar.tsx`](src/components/layout/Navbar.tsx) into a collapsible slide-out Left Sidebar drawer with nested dropdown sub-items for every section (`คำศัพท์`, `แนวสอบ`, `แบบทดสอบ`, `สัมภาษณ์งาน`).
+- Updated [`src/components/ui/SetSwitch.tsx`](src/components/ui/SetSwitch.tsx) to collapse down to only the currently active set once chosen, keeping the study viewport clean and focused.
+
+### 3. Japanese Voice Practice (100% Free Client-Side Web Speech API)
+- **Romaji ↔ Kana & Pronunciation Evaluator** ([`src/lib/japaneseSpeech.ts`](src/lib/japaneseSpeech.ts)):
+  - Converts course romaji (with macrons such as `ā, ī, ū, ē, ō`) into Hiragana so `ja-JP` TTS voices pronounce words accurately.
+  - Normalizes `ja-JP` SpeechRecognition output (including Kanji, Katakana, clock times like `3時半`, and prices like `1500円`) into phonetic romaji and scores accuracy (`0–100%`) via Levenshtein similarity.
+- **Audio Playback on Quiz & Interview Cards** ([`src/hooks/useJapaneseSpeech.ts`](src/hooks/useJapaneseSpeech.ts)):
+  - Listen to answers at normal (`0.95x`) or slow (`0.68x`) speed, and click individual reading chunks (`card.parts`) to hear tricky parts separately.
+- **Hybrid Tap-to-Talk / Hold-to-Speak Box** ([`src/components/ui/VoicePracticeBox.tsx`](src/components/ui/VoicePracticeBox.tsx)):
+  - Dedicated speaking practice card below flashcards with live speech preview, instant pronunciation grading, and clear browser/microphone diagnostics.
+  - *Best experienced in **Microsoft Edge** or **Google Chrome** (Brave blocks browser SpeechRecognition by design).*
+
+### 4. N5–N4 Internship Interview Mode (`#/interview`)
+- Added a brand-new **Interview Practice** feature ([`src/pages/InterviewPage.tsx`](src/pages/InterviewPage.tsx), [`src/features/interview/InterviewView.tsx`](src/features/interview/InterviewView.tsx), [`src/features/interview/interviewData.ts`](src/features/interview/interviewData.ts)) with two modes:
+  - **Mock Interview (`#/interview?set=mock`):** Randomizes 14 curated N5–N4 developer/intern questions across 4 categories (*Self-Intro & Study*, *Role & Experience*, *Strengths & Goals*, *Survival Phrases & Etiquette*) with spoken interviewer prompts, voice practice, and coaching tips.
+  - **Q&A Study Guide (`#/interview?set=guide`):** Browsable reference of all questions, suggested polite answers, and audio playback.
+  - **Local Profile Customization:** Optional browser-only (`localStorage`) form to personalize scripts with your own romaji name, major, role, skills, and hobbies without hardcoding personal data.
+
+---
+
+## Pages & Routes
+
+| Page | Route | Description |
 |---|---|---|
-| คำศัพท์ (Vocabulary) | `#/` (`?set=1-2`, `?set=3-4` or `?set=5-6` chooses the set, nothing is open until then; `?g=2.2` opens a group) | `content/vocab/ch1-2.md`, `content/vocab/ch3-4.md`, `content/vocab/ch5-6.md` |
-| แนวสอบ (Exam guide) | `#/exam` | `content/exam/quiz1-ch1-2.md`, `quiz2-ch3-4.md`, `quiz3-ch5-6.md` and `final-ch1-6.md` (`?set=1-2`, `3-4`, `5-6`, `1-6`) |
-| แบบทดสอบ (Flash-card quiz) | `#/quiz` (`?set=1-2` or `?set=3-4`, nothing is open until then; `?type=time` keeps one question kind) | the vocabulary file of the set, plus `src/config/quiz.ts` |
+| **คำศัพท์ (Vocabulary)** | `#/` (`?set=1-2`, `3-4`, `5-6`) | Course vocabulary & reading tables generated from `content/vocab/*.md` |
+| **แนวสอบ (Exam Guide)** | `#/exam` (`?set=1-2`, `3-4`, `5-6`, `1-6`) | Oral exam structure, question patterns, and worked examples from `content/exam/*.md` |
+| **แบบทดสอบ (Flash-Card Quiz)** | `#/quiz` (`?set=1-2`, `3-4`, `5-6`, `1-6`) | Flash-card quiz with dynamic number/time/price/date generators + **voice practice & answer TTS** |
+| **สัมภาษณ์งาน (Interview Prep)** | `#/interview` (`?set=mock`, `guide`) | N5–N4 internship mock interview simulator + Q&A study guide with **voice practice & TTS** |
 
-- Each vocabulary file is one list grouped by topic, not by lecturer chapter: for บท 3-4 the parts are `1. คำศัพท์ตามหมวด`, `2. เวลา`, `3. ตัวเลขและเงิน`, `4. รูปประโยคและบทสนทนา`; บท 1-2 has words, pronunciation and grammar.
-- Word lists are tables with the header `โรมาจิ | ความหมาย`. A bold romaji cell marks an irregular reading (coral dot). `>` lines are memory tips.
-- The quiz deals one card at a time: a Thai word to say in Japanese, or an exam question with a place, a time, a phone number, a price (up to 99,999) or a start-end time to answer aloud. The card turns over to show the answer, split into spoken chunks with the irregular readings marked. Words come from the vocabulary file; numbers are generated with the reading rules in `src/lib/readings.ts`, which a test checks against every reading table in the slides and against every worked answer in the exam guides.
-- The exam guide turns the question-pattern table into cards that link to the matching vocabulary group (mapping: `PATTERN_LINKS` in `src/config/site.ts`).
-- Offline: after the first visit every page works without a network. A new deployment is installed in the background; an open tab reloads itself, goes back to the same reading position and shows a short toast. No button to press.
+---
 
-## Editing content
+## Key New & Updated Files
 
-All text lives in Markdown under `content/`. Never edit generated files. Rules: `CONTENT-SCHEMA.md`.
-
-1. Edit a file in `content/vocab/` or `content/exam/`. Romaji only, spelled as in the slides, never kana or kanji. Never guess a reading or a meaning.
-2. Check it:
-
-   ```bash
-   npm run content
-   ```
-
-   The build script fails on unknown Markdown, any kana or kanji, bad romaji characters, a heading level that is skipped, or text that does not round-trip back to the Markdown. It prints the word counts; `src/content/generated/report.txt` lists them per section for review.
-
-3. Preview with `npm run dev`.
-4. Commit and push to `main`. GitHub Actions checks, builds and publishes the site.
-
-Adding the next exam (for example a quiz 4): add `content/exam/quizN-chX-Y.md` with `label` and `order`, register it in `EXAM_FILES` in `src/config/site.ts`, add its question links to `PATTERN_LINKS` (keyed by the exam file key) and, for the quiz page, a set in `QUIZ_SETS` in `src/config/quiz.ts` (see `ARCHITECTURE.md` section 12).
-
-## Commands
-
-```bash
-npm ci                 # install from the lockfile (Node 24, see .nvmrc)
-npm run dev            # content + dev server
-npm run content        # Markdown -> generated data
-npm run format:check   # Prettier
-npm run lint           # ESLint
-npm run typecheck      # TypeScript
-npm run test           # Vitest, including the content round trip
-npm run build          # content + typecheck + production build into dist/
-npm run preview        # serve dist/ with the real base path (service worker works here)
+```text
+src/
+├─ lib/
+│  ├─ japaneseSpeech.ts          # Romaji <-> Kana conversion, Kanji/number expansion, phonetic scorer
+│  └─ japaneseSpeech.test.ts     # Unit tests for speech conversion & pronunciation grading
+├─ hooks/
+│  └─ useJapaneseSpeech.ts       # Web Speech API hooks (useJapaneseTTS & useJapaneseSTT)
+├─ components/
+│  ├─ ui/VoicePracticeBox.tsx    # Reusable Tap/Hold-to-Speak pronunciation card
+│  ├─ ui/SetSwitch.tsx           # Single-active-chip set switcher
+│  └─ layout/Navbar.tsx          # Collapsible Left Sidebar drawer with nested dropdown sub-items
+├─ features/
+│  └─ interview/
+│     ├─ interviewData.ts        # 14 N5-N4 internship interview templates + local profile storage
+│     └─ InterviewView.tsx       # Mock Interview flashcards + Q&A Study Guide UI
+├─ pages/
+│  ├─ InterviewPage.tsx          # Lazy-loaded /interview route
+│  └─ InterviewPage.test.tsx     # Page tests for mock, guide, and local profile
+└─ styles/
+   ├─ index.css                  # Matcha & Washi @theme tokens + tactile 3D utility classes
+   └─ fonts.css                  # Self-hosted Space Grotesk, Inter, and IBM Plex Sans Thai (400/500/600)
 ```
 
-Before reporting any change as done: `format:check`, `lint`, `typecheck`, `test` and `build` must all pass.
+---
 
-## How it is built
+## Core Architecture & Commands
 
-Markdown -> `scripts/build-content` -> JSON per file -> lazy chunks -> React renders typed blocks. The browser never parses Markdown. Stack: Vite, React, TypeScript (strict), Tailwind CSS v4, React Router (`HashRouter`), Motion, Vitest, vite-plugin-pwa. Design standard: `DESIGN-cohere.md` (fixed, never edited). See `ARCHITECTURE.md`.
+The original static content pipeline is preserved:
+`content/**/*.md` → `scripts/build-content` → typed JSON chunks → React renders offline-ready PWA (`vite-plugin-pwa`).
 
-## Quality (measured on the production build)
+```bash
+npm ci                 # install dependencies from lockfile
+npm run dev            # build content + start Vite dev server (http://localhost:5173/)
+npm run content        # compile & validate Markdown -> JSON
+npm run lint           # ESLint (including architecture import boundaries)
+npm run typecheck      # TypeScript strict check
+npm run test           # Vitest suite (228 tests, including accessibility checks)
+npm run build          # content + typecheck + production bundle (dist/)
+npm run preview        # preview production build locally
+```
 
-Lighthouse 13, mobile preset, local `npm run preview`:
+### Deployment (GitHub Pages)
+Configured via `.github/workflows/deploy.yml`. Update `REPO_NAME` in [`src/config/site.ts`](src/config/site.ts) to match your repository name, enable **Settings → Pages → Source: GitHub Actions**, and push to `main`.
 
-| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-|---|---:|---:|---:|---:|---:|---:|
-| Vocabulary | 93 | 100 | 100 | 100 | 2.8 s | 0 |
-| Exam guide | 94 | 100 | 100 | 100 | 2.8 s | 0 |
+---
 
-axe-core finds no violations. LCP is slightly above the 2.5 s goal in Lighthouse's throttled profile; the page chunk, manifest and content file already load in parallel and the remaining time is the 127 KB (gzip) main script. See `PLAN.md` Phase 8 for ideas if it needs to go lower.
-
-## Deploy
-
-GitHub Pages through `.github/workflows/deploy.yml`. In the repository settings, set Pages > Source to "GitHub Actions" once. Details in `DEPLOY.md`.
-
-## Documents
-
-`PRD.md` (goals), `PLAN.md` (phases), `ARCHITECTURE.md`, `CONTENT-SCHEMA.md`, `UI-SPEC.md`, `DESIGN-cohere.md` (design standard, fixed), `TESTING.md`, `DEPLOY.md`, `AGENTS.md` (rules for AI agents).
-
-## Fonts and licenses
-
-Space Grotesk, Inter and IBM Plex Sans Thai are open licensed (SIL Open Font License) and self-hosted through `@fontsource` packages. The logo is original. The design standard describes Cohere's public website style; no Cohere marks or assets are used.
+## Future Roadmap
+- Add everyday workplace & daily-life N5–N4 situational dialogues.
+- Add Hiragana, Katakana, and basic N5 Kanji reading trainer with script toggles (`Romaji → Kana → Kanji`).
+- Experiment with AI/NLP speech backends (Whisper / Wav2Vec2 + F1-score pronunciation evaluation) for syllable-level feedback.
