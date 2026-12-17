@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { motion } from 'motion/react';
 import { Icon } from '@/components/ui/Icon';
 import { UI_TEXT } from '@/config/site';
@@ -42,12 +41,10 @@ function errorMessage(code: SpeechRecognitionErrorCode, detail?: string | null):
   return null;
 }
 
-const HOLD_THRESHOLD_MS = 320;
-
 /**
  * Dedicated speech-practice card below a flashcard.
- * Supports BOTH Hold-to-Speak (hold > 320ms then release) AND Tap-to-Talk (tap once to start,
- * tap again to finish) so accidental pointer cancels or long sentences never cut off recording.
+ * Uses a clean click toggle (tap once to start speaking, tap again when finished) so browser
+ * microphone permission prompts on https:// hosts never get cancelled by pointer-down prevention.
  */
 export function VoicePracticeBox({
   supported,
@@ -63,34 +60,10 @@ export function VoicePracticeBox({
   onMarkKnown,
 }: VoicePracticeBoxProps) {
   const errText = errorMessage(error, errorDetail);
-  const pressStartRef = useRef<number | null>(null);
-  const startedThisPressRef = useRef(false);
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-    if (listening) {
-      // Already listening in tap-to-talk mode: tapping again stops & grades
-      startedThisPressRef.current = false;
-      pressStartRef.current = null;
-      onStop();
-      return;
-    }
-    startedThisPressRef.current = true;
-    pressStartRef.current = Date.now();
-    onStart();
-  };
-
-  const handlePointerUp = () => {
-    if (!startedThisPressRef.current || pressStartRef.current === null) return;
-    const heldMs = Date.now() - pressStartRef.current;
-    pressStartRef.current = null;
-    startedThisPressRef.current = false;
-    // If user held the button, stop on release (push-to-talk).
-    // If user quick-tapped (< 320ms), stay listening in tap-to-talk mode!
-    if (heldMs >= HOLD_THRESHOLD_MS) {
-      onStop();
-    }
+  const handleToggle = () => {
+    if (listening) onStop();
+    else onStart();
   };
 
   return (
@@ -106,7 +79,7 @@ export function VoicePracticeBox({
           <div>
             <h2 className="type-body font-semibold text-ink">{UI_TEXT.voiceTitle}</h2>
             <p className="type-micro text-body-muted">
-              กดค้างเพื่อพูด หรือแตะ 1 ครั้งเพื่อเริ่มพูดแล้วแตะอีกครั้งเมื่อพูดจบ
+              แตะปุ่มเพื่อเริ่มพูดภาษาญี่ปุ่น แล้วแตะอีกครั้งเมื่อพูดจบเพื่อตรวจคำตอบ
             </p>
           </div>
         </div>
@@ -134,18 +107,9 @@ export function VoicePracticeBox({
           <button
             type="button"
             aria-pressed={listening}
-            onContextMenu={(event) => event.preventDefault()}
-            onPointerDown={handlePointerDown}
-            onPointerUp={handlePointerUp}
-            onKeyDown={(event) => {
-              if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
-                event.preventDefault();
-                if (listening) onStop();
-                else onStart();
-              }
-            }}
+            onClick={handleToggle}
             className={cn(
-              'type-button inline-flex min-h-13 w-full max-w-xs cursor-pointer items-center justify-center gap-2.5 rounded-pill px-6 py-3 select-none touch-none',
+              'type-button inline-flex min-h-13 w-full max-w-xs cursor-pointer items-center justify-center gap-2.5 rounded-pill px-6 py-3 select-none',
               listening
                 ? 'translate-y-[3px] border-2 border-coral-dark bg-coral text-ink shadow-[0_1px_0_var(--color-coral-dark)]'
                 : 'tactile-btn-primary',
@@ -165,7 +129,7 @@ export function VoicePracticeBox({
             ) : (
               <Icon name="mic" size={20} />
             )}
-            <span>{listening ? 'กำลังฟัง... แตะหรือปล่อยเมื่อพูดจบ' : 'แตะ / กดค้างเพื่อพูด'}</span>
+            <span>{listening ? 'กำลังฟัง... แตะเพื่อหยุดและตรวจ' : 'แตะเพื่อเริ่มพูด'}</span>
           </button>
 
           {listening && liveText && (

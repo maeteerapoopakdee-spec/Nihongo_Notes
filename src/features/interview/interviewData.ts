@@ -119,6 +119,68 @@ export const INTERVIEW_CARDS: readonly InterviewCardTemplate[] = [
     tip: 'ใช้รูปประโยค ~o benkyō shite imasu (กำลังเรียน...อยู่) เป็นไวยากรณ์ N5 ที่สุภาพและปลอดภัยมาก',
   },
   {
+    id: 'why-major',
+    category: 'intro',
+    questionRomaji: 'Naze sono senkō o erabimashitaka?',
+    questionThai: 'ทำไมถึงเลือกเรียนสาขานี้? (Why did you choose your major?)',
+    answerTemplate: 'Konpyūtā to AI ni kyōmi ga arimasu. Mirai no gijutsu o tsukuritai desu.',
+    alternativeTemplates: ['Puroguramingu ga suki desu kara, kono senkō o erabimashita.'],
+    answerThai: 'เพราะสนใจคอมพิวเตอร์และ AI ครับ/ค่ะ อยากสร้างเทคโนโลยีสำหรับอนาคตครับ/ค่ะ',
+    tip: 'erabimashita = เลือกแล้ว, mirai = อนาคต, gijutsu = เทคโนโลยี',
+  },
+  {
+    id: 'favorite-subject',
+    category: 'intro',
+    questionRomaji: 'Ichiban suki na kamoku to muzukashii kamoku wa nan desuka?',
+    questionThai:
+      'ตอนเรียนมีวิชาไหนที่ชอบ / ไม่ชอบ (ยาก) ที่สุด? เพราะอะไร? (What subjects did you enjoy or struggle with?)',
+    answerTemplate:
+      'Ichiban suki na kamoku wa dētabēsu desu. Muzukashii kamoku wa hādowea desu ga, yoku fukushū shimashita.',
+    alternativeTemplates: ['Dētabēsu ga suki desu. Hādowea wa sukoshi muzukashii desu.'],
+    answerThai:
+      'วิชาที่ชอบที่สุดคือฐานข้อมูลครับ/ค่ะ วิชาที่ยากคือฮาร์ดแวร์ แต่ก็ตั้งใจทบทวนอย่างดีครับ/ค่ะ',
+    tip: 'เลี่ยงคำว่า "เกลียด" ให้ใช้คำว่า muzukashii (ยาก/ท้าทาย) แล้วปิดท้ายว่า fukushū shimashita (ทบทวน/พยายามแก้จุดอ่อน)',
+  },
+  {
+    id: 'team-conflict',
+    category: 'work',
+    questionRomaji: 'Chīmu de mondai ga atta toki, dō shimashitaka?',
+    questionThai:
+      'เคยทำงานกลุ่มแล้วเจอปัญหาไหม? จัดการอย่างไร? (Describe a time you worked in a team and faced conflict.)',
+    answerTemplate:
+      'Minna no iken o yoku kikimashita. Sorekara issho ni ichiban ii hōhō o kimemashita.',
+    alternativeTemplates: ['Minna de yoku hanashite, mondai o kaiketsu shimashita.'],
+    answerThai:
+      'รับฟังความคิดเห็นของทุกคนอย่างตั้งใจ แล้วค่อยช่วยกันตัดสินใจเลือกวิธีที่ดีที่สุดครับ/ค่ะ',
+    tip: 'iken o kikimashita = ฟังความเห็น, kaiketsu shimashita = แก้ปัญหาแล้ว (คนญี่ปุ่นให้คะแนนสูงมากเรื่องการฟังและคุยกันในทีม)',
+  },
+  {
+    id: 'multitask',
+    category: 'work',
+    questionRomaji: 'Takusan no shigoto ga aru toki, dō yatte kanri shimasuka?',
+    questionThai:
+      'เคยทำงานหลายอย่างพร้อมกันไหม? ทำยังไงให้สำเร็จ? (Tell me about a time you had to multitask.)',
+    answerTemplate:
+      'Daiji na shigoto kara junban ni shimasu. Maiasa risuto o tsukutte chekku shimasu.',
+    alternativeTemplates: ['Junban o kimete, hitotsu zutsu shimasu.'],
+    answerThai:
+      'เริ่มทำจากงานที่สำคัญที่สุดตามลำดับครับ/ค่ะ ทำเช็กลิสต์ทุกเช้าแล้วไล่ตรวจทีละอย่างครับ/ค่ะ',
+    tip: 'daiji na = สำคัญ, junban ni = ตามลำดับ, hitotsu zutsu = ทีละอย่าง (แสดงให้เห็นว่าจัดลำดับความสำคัญเป็น)',
+  },
+  {
+    id: 'failure-lesson',
+    category: 'work',
+    questionRomaji: 'Shippai shita keiken ga arimasuka? Nani o manabimashitaka?',
+    questionThai:
+      'เคยล้มเหลวไหม? เรียนรู้อะไรจากมัน? (Tell me about a failure and what you learned from it.)',
+    answerTemplate:
+      'Mae ni jikan kanri de shippai shimashita. Sorekara hayaku junbi suru koto o manabimashita.',
+    alternativeTemplates: ['Shippai kara hayaku junbi suru koto o manabimashita.'],
+    answerThai:
+      'เมื่อก่อนเคยพลาดเรื่องการบริหารเวลาครับ/ค่ะ หลังจากนั้นก็ได้เรียนรู้ว่าต้องเตรียมตัวให้เร็วขึ้นครับ/ค่ะ',
+    tip: 'shippai = ความผิดพลาด, manabimashita = ได้เรียนรู้ — โฟกัสที่ "สิ่งที่ได้เรียนรู้และปรับปรุงแล้ว" มากกว่าตัวความผิดพลาด',
+  },
+  {
     id: 'target-role',
     category: 'work',
     questionRomaji: 'Donna shigoto ni kyōmi ga arimasuka?',
@@ -205,6 +267,30 @@ export const INTERVIEW_CARDS: readonly InterviewCardTemplate[] = [
     answerThai:
       'อยากเรียนรู้เทคโนโลยีใหม่ ๆ ที่บริษัทนี้ และอยากนำทักษะของตัวเองมาใช้ให้เกิดประโยชน์ครับ/ค่ะ',
     tip: 'sukiru o ikashitai = อยากนำทักษะมาใช้จริง เป็นวลี N4 ที่ฟังดูตั้งใจและเป็นมืออาชีพมาก',
+  },
+  {
+    id: 'about-company',
+    category: 'mindset',
+    questionRomaji: 'Watashitachi no kaisha ni tsuite nani o shitte imasuka?',
+    questionThai: 'คุณรู้จักบริษัทเรามากแค่ไหน? (What do you know about our company?)',
+    answerTemplate:
+      'Hōmupēji de shirabemashita. Atarashii gijutsu to sābisu ga totemo subarashii to omoimasu.',
+    alternativeTemplates: ['Kono kaisha no sābisu wa totemo yūmei desu.'],
+    answerThai:
+      'ได้ศึกษาจากเว็บไซต์ของบริษัทมาครับ/ค่ะ คิดว่าเทคโนโลยีและบริการของที่นี่น่าทึ่งมากครับ/ค่ะ',
+    tip: 'ก่อนเข้าสัมภาษณ์จริง อย่าลืมเปิดหน้าเว็บบริษัทจำชื่อโปรดักต์/บริการเด่น 1–2 อย่างไปเสริมตอนตอบด้วย!',
+  },
+  {
+    id: 'future-3-5-years',
+    category: 'mindset',
+    questionRomaji: 'San-nen kara go-nen go ni, dō naritai desuka?',
+    questionThai: 'คุณเห็นตัวเองอยู่ตรงไหนในอีก 3–5 ปี? (Where do you see yourself in 3–5 years?)',
+    answerTemplate:
+      'Chīmu no yaku ni tatsu puro no enjinia ni naritai desu. Nihongo mo motto jōzu ni naritai desu.',
+    alternativeTemplates: ['Ii enjinia ni naritai desu.'],
+    answerThai:
+      'อยากเป็นวิศวกรมืออาชีพที่เป็นประโยชน์ต่อทีม และอยากเก่งภาษาญี่ปุ่นให้มากขึ้นด้วยครับ/ค่ะ',
+    tip: 'yaku ni tatsu = เป็นประโยชน์ต่อ..., enjinia ni naritai = อยากเป็นวิศวกร (ตอบให้เห็นทั้งการเติบโตด้านงานและภาษา)',
   },
   {
     id: 'hobby',
